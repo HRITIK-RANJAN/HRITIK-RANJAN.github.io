@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f1f5f9;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass:hover { transform: translateY(-3px); }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: #cbd5e1;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* ========== HEADER / PROFILE ========== */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+      margin-bottom: 1rem;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 0.5rem;
+    }
+
+    .bio {
+      color: #94a3b8;
+      font-size: 1rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      padding: 0.6rem 1.2rem;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      color: white;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+      transform: translateY(-3px);
+    }
+
+    /* ========== SECTION STYLES ========== */
+    section {
+      margin-bottom: 3rem;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: #e2e8f0;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #38bdf8;
+      padding-left: 0.6rem;
+    }
+
+    /* ========== SKILLS SECTION ========== */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .skill-tag:hover { background: rgba(56, 189, 248, 0.3); }
+
+    /* ========== PROJECTS SECTION ========== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      padding: 1.5rem;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .project-title {
+      color: #38bdf8;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-lang {
+      background: rgba(148, 163, 184, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .project-stats {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 0.6rem;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .project-link:hover { text-decoration: underline; }
+
+    /* ========== EDUCATION SECTION ========== */
+    .education-item {
+      padding: 1.2rem;
+      border-left: 4px solid #38bdf8;
+      margin-bottom: 1rem;
+    }
+
+    .education-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .education-school a {
+      color: #38bdf8;
+    }
+
+    .education-date {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* ========== CODING PROFILES ========== */
+    .coding-profiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .profile-card {
+      text-align: center;
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover { transform: translateY(-5px); }
+
+    .profile-card h3 { margin-bottom: 0.8rem; color: #e2e8f0; }
+
+    .profile-card a { color: #38bdf8; font-weight: 600; }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .contact-details {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .contact-details p { margin-bottom: 0.5rem; }
+
+    .contact-form {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.8rem;
+      border-radius: 8px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      resize: none;
+    }
+
+    .contact-form button {
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* SCROLL REVEAL EFFECT */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-wrap: wrap; }
+    }
+    html { scroll-padding-top: 80px; } /* adjust 80px to match your navbar height */
+    .loading {
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#profile">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container">
+    <header id="profile" class="glass" data-reveal>
+      <div class="loading">Loading profile...</div>
+    </header>
+
+    <section id="education" class="glass" data-reveal>
+      <h2>Education</h2>
+      <div class="education-item">
+        <div class="education-title">Master of Technology in Computer Science</div>
+        <div class="education-school"><a href="https://www.iiit.ac.in/" target="_blank">IIIT Hyderabad</a></div>
+        <div class="education-date">2025 - 2027</div>
+      </div>
+      <div class="education-item">
+        <div class="education-title">Bachelor of Technology in Computer Science</div>
+        <div class="education-school"><a href="https://iiitkalyani.ac.in/" target="_blank">IIIT Kalyani</a></div>
+        <div class="education-date">2020 - 2024</div>
+      </div>
+    </section>
+
+    <section id="skills" class="glass" data-reveal>
+      <h2>Skills</h2>
+      <div id="skills-container" class="skills-container">
+        <div class="loading">Loading skills...</div>
+      </div>
+    </section>
+
+    <section id="projects" class="glass" data-reveal>
+      <h2>Projects</h2>
+      <div id="projects-container" class="projects-grid">
+        <div class="loading">Loading projects...</div>
+      </div>
+    </section>
+
+ 
+
+    <section id="profiles" class="glass" data-reveal>
+      <h2>Coding Profiles</h2>
+      <div class="coding-profiles">
+        <div class="profile-card glass">
+          <h3>LeetCode</h3>
+          <a href="https://leetcode.com/u/HRITIK_567/" target="_blank">View Profile →</a>
+        </div>
+        <div class="profile-card glass">
+          <h3>Kaggle</h3>
+          <a href="https://www.kaggle.com/hritik567" target="_blank">View Profile →</a>
+        </div>
+        <div class="profile-card glass">
+          <h3>GeeksforGeeks</h3>
+          <a href="https://auth.geeksforgeeks.org/user/hritikranjan5567" target="_blank">View Profile →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="glass" data-reveal>
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <div class="contact-details">
+          <p>📍 Location: Hyderabad, India</p>
+          <p>📧 Email: <a href="mailto:hritikranjan078@gmail.com" style="color:#38bdf8">hritikranjan@gmail.com</a></p>
+          <p>💼 Open to work and collaborations!</p>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('This is a demo contact form.')">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="4" placeholder="Your Message"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>© 2025 - Built with GitHub API</footer>
+  </div>
+
+  <script>
+    // GitHub config
+    const GITHUB_USERNAME = 'HRITIK-RANJAN';
+    const LINKEDIN_URL = 'https://www.linkedin.com/in/hritik-ranjan-hr/';
+    const YOUR_PHOTO_URL = 'https://lh3.googleusercontent.com/d/1WEVSsY-5YU5y855JzOPdAYw-4kOd8uZp';
+
+    async function fetchGitHubProfile() {
+      const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+      return res.ok ? res.json() : null;
+    }
+
+    async function fetchGitHubRepos() {
+      const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
+      return res.ok ? res.json() : [];
+    }
+
+    function renderProfile(profile) {
+      const header = document.getElementById('profile');
+      if (!profile) { header.innerHTML = '<p style="color:red">Failed to load profile</p>'; return; }
+      const photoUrl = YOUR_PHOTO_URL || profile.avatar_url;
+      header.innerHTML = `
+        <img src="${photoUrl}" alt="${profile.name}" class="profile-img" onerror="this.src='${profile.avatar_url}'">
+        <h1>${profile.name || profile.login}</h1>
+        <p class="bio">${profile.bio || 'Software Developer'}</p>
+        <div class="social-links">
+          <a href="${profile.html_url}" target="_blank">GitHub</a>
+          <a href="${LINKEDIN_URL}" target="_blank">LinkedIn</a>
+          ${profile.blog ? `<a href="${profile.blog}" target="_blank">Website</a>` : ''}
+        </div>
+      `;
+    }
+
+    function extractSkills(repos) {
+      const langCount = {};
+      repos.forEach(r => r.language && (langCount[r.language] = (langCount[r.language] || 0) + 1));
+      return Object.entries(langCount).sort((a,b)=>b[1]-a[1]).map(([l])=>l);
+    }
+
+    function renderSkills(skills) {
+      const container = document.getElementById('skills-container');
+      container.innerHTML = skills.length
+        ? skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')
+        : '<p>No skills detected.</p>';
+    }
+
+    function renderProjects(repos) {
+      const container = document.getElementById('projects-container');
+      const projects = repos.filter(r=>!r.fork).sort((a,b)=>b.stargazers_count - a.stargazers_count).slice(0,6);
+      container.innerHTML = projects.length
+        ? projects.map(repo => `
+          <div class="project-card glass">
+            <div class="project-title">${repo.name}</div>
+            <p class="project-desc">${repo.description || 'No description'}</p>
+            ${repo.language ? `<span class="project-lang">${repo.language}</span>` : ''}
+            <div class="project-stats">
+              <span>⭐ ${repo.stargazers_count}</span>
+              <span>🔱 ${repo.forks_count}</span>
+            </div>
+            <a href="${repo.html_url}" target="_blank" class="project-link">View Project →</a>
+          </div>
+        `).join('')
+        : '<p>No projects found.</p>';
+    }
+
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('[data-reveal]');
+    function revealOnScroll() {
+      revealElements.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+          el.classList.add('revealed');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    async function init() {
+      const profile = await fetchGitHubProfile();
+      const repos = await fetchGitHubRepos();
+      renderProfile(profile);
+      renderSkills(extractSkills(repos));
+      renderProjects(repos);
+    }
+
+    init();
+  </script>
+</body>
+</html>
